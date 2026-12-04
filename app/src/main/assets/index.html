@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>elyan | تطبيق أسعار الذهب والعملات والإعلانات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --gold-primary: #fbbf24;
+            --gold-hover: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-green: #10b981;
+            --whatsapp-green: #25d366;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 30px;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--gold-primary);
+            letter-spacing: 1px;
+            text-transform: lowercase;
+        }
+
+        .brand-sub {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            border-right: 2px solid var(--border-color);
+            padding-right: 10px;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-badge.offline {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--gold-primary);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .pulse {
+            width: 9px;
+            height: 9px;
+            background-color: currentColor;
+            border-radius: 50%;
+            animation: pulse-animation 1.5s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Sponsor Banner Slot */
+        .sponsor-slot {
+            margin-top: 15px;
+            background: linear-gradient(90deg, rgba(251, 191, 36, 0.14), rgba(30, 41, 59, 0.95));
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .sponsor-text {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .sponsor-text span {
+            color: var(--gold-primary);
+        }
+
+        .sponsor-cta {
+            background: var(--gold-primary);
+            color: #0f172a;
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+
+        /* Controls Bar */
+        .controls {
+            margin: 18px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .currency-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+
+        select, input[type="number"] {
+            background: var(--bg-dark);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .refresh-btn {
+            background: var(--gold-primary);
+            color: #0f172a;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+
+        .refresh-btn:hover {
+            background: var(--gold-hover);
+        }
+
+        .manual-btn {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .manual-btn:hover {
+            border-color: var(--gold-primary);
+        }
+
+        /* Manual Override Panel */
+        .manual-panel {
+            display: none;
+            margin-bottom: 18px;
+            padding: 15px;
+            background: rgba(30, 41, 59, 0.95);
+            border: 1px dashed var(--gold-primary);
+            border-radius: 10px;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: end;
+        }
+
+        .manual-panel.active {
+            display: flex;
+        }
+
+        .section-title {
+            font-size: 1.18rem;
+            margin: 22px 0 12px;
+            padding-right: 10px;
+            border-right: 4px solid var(--gold-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .last-update {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        /* Grid Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold-primary);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .karat-badge {
+            background: rgba(251, 191, 36, 0.15);
+            color: var(--gold-primary);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .price-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 4px 0;
+        }
+
+        .price-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* Calculator Box */
+        .calculator {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 12px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px;
+            align-items: end;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .calc-result {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px dashed var(--gold-primary);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .calc-result span {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--gold-primary);
+        }
+
+        /* Currency Table */
+        .table-wrapper {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.92rem;
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.6);
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .currency-code {
+            font-weight: 800;
+            color: var(--gold-primary);
+        }
+
+        /* Ads Service & Contact Section */
+        .ads-service-box {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.12) 0%, rgba(30, 41, 59, 0.96) 100%);
+            border: 1px solid var(--gold-primary);
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 26px;
+        }
+
+        .ads-service-header h3 {
+            color: var(--gold-primary);
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+        }
+
+        .ads-service-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .ad-packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .ad-pkg-card {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .ad-pkg-card strong {
+            display: block;
+            color: var(--gold-primary);
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .ad-pkg-card small {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            display: block;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: #0f172a;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-call {
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-call:hover {
+            border-color: var(--gold-primary);
+            color: var(--gold-primary);
+        }
+
+        .ticker-container {
+            margin-top: 14px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        footer .footer-brand {
+            font-family: 'Poppins', sans-serif;
+            color: var(--gold-primary);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo-wrapper">
+        <span style="font-size: 1.6rem;">🪙</span>
+        <span class="brand-name">elyan</span>
+        <span class="brand-sub">أسعار الذهب والعملات والإعلانات</span>
+    </div>
+    <div class="status-badge" id="connectionBadge">
+        <div class="pulse"></div>
+        <span id="connectionText">متصل بالبورصة العالمية</span>
+    </div>
+</header>
+
+<div class="container">
+    <!-- شريط إعلاني مخصص للمعلنين -->
+    <div class="sponsor-slot">
+        <div class="sponsor-text">
+            📢 مساحة إعلانية متاحة على تطبيق وموقع <span>elyan</span> — استهدف المهتمين بالذهب والعملات والأسواق يومياً.
+        </div>
+        <a href="https://wa.me/967771095598?text=مرحباً%20منصة%20elyan%20،%20أرغب%20بحجز%20مساحة%20إعلانية" target="_blank" class="sponsor-cta">
+            احجز إعلانك الآن
+        </a>
+    </div>
+
+    <!-- شريط TradingView -->
+    <div class="ticker-container">
+        <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+            {
+                "symbols": [
+                    { "proName": "OANDA:XAUUSD", "title": "أونصة الذهب" },
+                    { "proName": "OANDA:XAGUSD", "title": "أونصة الفضة" },
+                    { "proName": "FX_IDC:EURUSD", "title": "يورو / دولار" },
+                    { "proName": "FX_IDC:USDSAR", "title": "دولار / ريال سعودي" },
+                    { "proName": "FX_IDC:USDAED", "title": "دولار / درهم إماراتي" }
+                ],
+                "showSymbolLogo": true,
+                "colorTheme": "dark",
+                "isTransparent": false,
+                "displayMode": "adaptive",
+                "locale": "ar_AE"
+            }
+            </script>
+        </div>
+    </div>
+
+    <!-- أدوات التحكم -->
+    <div class="controls">
+        <div class="currency-selector">
+            <label for="baseCurrency">العملة:</label>
+            <select id="baseCurrency" onchange="updateUI()">
+                <option value="USD" selected>دولار أمريكي (USD)</option>
+                <option value="SAR">ريال سعودي (SAR)</option>
+                <option value="AED">درهم إماراتي (AED)</option>
+                <option value="YER">ريال يمني (YER)</option>
+                <option value="KWD">دينار كويتي (KWD)</option>
+                <option value="QAR">ريال قطري (QAR)</option>
+                <option value="OMR">ريال عماني (OMR)</option>
+                <option value="BHD">دينار بحريني (BHD)</option>
+                <option value="EGP">جنيه مصري (EGP)</option>
+                <option value="JOD">دينار أردني (JOD)</option>
+                <option value="EUR">يورو أوروبي (EUR)</option>
+            </select>
+        </div>
+
+        <div class="btn-group">
+            <button class="manual-btn" onclick="toggleManualPanel()">⚙️ ضبط السعر يدوياً</button>
+            <button class="refresh-btn" onclick="fetchMarketData()">🔄 تحديث الآن</button>
+        </div>
+    </div>
+
+    <!-- لوحة الضبط اليدوي -->
+    <div class="manual-panel" id="manualPanel">
+        <div class="input-group">
+            <label>سعر أونصة الذهب ($)</label>
+            <input type="number" id="manualGold" step="0.1">
+        </div>
+        <div class="input-group">
+            <label>سعر صرف الريال اليمني مقابل 1$</label>
+            <input type="number" id="manualYer" value="535" step="1">
+        </div>
+        <button class="refresh-btn" onclick="applyManualValues()">تطبيق وحساب</button>
+    </div>
+
+    <!-- قسم أسعار الذهب -->
+    <div class="section-title">
+        <h2>أسعار الذهب اليوم</h2>
+        <span class="last-update" id="lastUpdateText">جاري جلب البيانات...</span>
+    </div>
+
+    <div class="grid" id="goldCards"></div>
+
+    <!-- حاسبة الذهب -->
+    <div class="section-title">
+        <h2>حاسبة الذهب</h2>
+    </div>
+    <div class="calculator">
+        <div class="input-group">
+            <label>الوزن (جرام)</label>
+            <input type="number" id="calcWeight" value="10" min="0.1" step="0.1" oninput="calculateGold()">
+        </div>
+        <div class="input-group">
+            <label>العيار</label>
+            <select id="calcKarat" onchange="calculateGold()">
+                <option value="24">عيار 24 (99.9%)</option>
+                <option value="22">عيار 22 (91.6%)</option>
+                <option value="21" selected>عيار 21 (87.5%)</option>
+                <option value="18">عيار 18 (75.0%)</option>
+            </select>
+        </div>
+        <div class="input-group">
+            <label>المصنعية للجرام</label>
+            <input type="number" id="calcMaking" value="0" min="0" oninput="calculateGold()">
+        </div>
+        <div class="calc-result">
+            <small>الإجمالي</small>
+            <span id="calcTotal">0.00</span>
+        </div>
+    </div>
+
+    <!-- جدول العملات -->
+    <div class="section-title">
+        <h2>أسعار العملات مقابل الدولار (USD)</h2>
+    </div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>العملة</th>
+                    <th>الرمز</th>
+                    <th>مقابل 1 دولار</th>
+                    <th>قيمة 100 دولار</th>
+                </tr>
+            </thead>
+            <tbody id="currencyTableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- قسم خدمة الإعلانات والتواصل المباشر -->
+    <div class="ads-service-box">
+        <div class="ads-service-header">
+            <h3>💼 خدمة الإعلانات والرعاية التجارية — elyan</h3>
+            <p>نوفر مساحات إعلانية مباشرة لمحلات الذهب والمجوهرات، شركات الصرافة، والمتاجر والخدمات التجارية عبر الموقع والتطبيق.</p>
+        </div>
+
+        <div class="ad-packages">
+            <div class="ad-pkg-card">
+                <strong>🔹 بانر علوي مميز</strong>
+                <small>ظهور في أعلى الصفحة الرئيسية أمام جميع الزوار والمستخدمين.</small>
+            </div>
+            <div class="ad-pkg-card">
+                <strong>🔹 رعاية قسم الأسعار اليومية</strong>
+                <small>إبراز اسم ونشاط متجرك أو شركتك بجوار مؤشرات الذهب والعملات.</small>
+            </div>
+            <div class="ad-pkg-card">
+                <strong>🔹 بطاقة إعلانية / ترويجية</strong>
+                <small>إعلان مباشر مع رابط واتساب أو اتصال فوري للعملاء.</small>
+            </div>
+        </div>
+
+        <div class="contact-actions">
+            <div class="contact-row">
+                <a href="https://wa.me/967771095598?text=مرحباً%20منصة%20elyan%20،%20أرغب%20بالاستفسار%20عن%20خدمة%20الإعلانات" target="_blank" class="btn-whatsapp">
+                    <span>💬 واتساب إعلانات (1):</span>
+                    <span dir="ltr">771095598</span>
+                </a>
+                <a href="tel:+967771095598" class="btn-call">
+                    <span>📞 اتصال:</span>
+                    <span dir="ltr">771095598</span>
+                </a>
+            </div>
+            <div class="contact-row">
+                <a href="https://wa.me/967773560130?text=مرحباً%20منصة%20elyan%20،%20أرغب%20بالاستفسار%20عن%20خدمة%20الإعلانات" target="_blank" class="btn-whatsapp">
+                    <span>💬 واتساب إعلانات (2):</span>
+                    <span dir="ltr">773560130</span>
+                </a>
+                <a href="tel:+967773560130" class="btn-call">
+                    <span>📞 اتصال:</span>
+                    <span dir="ltr">773560130</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 تطبيق ومنصة <span class="footer-brand">elyan</span> | خدمة الإعلانات والأسعار: 771095598 - 773560130</p>
+</footer>
+
+<script>
+    let goldOunceUSD = 2650.00;
+    let exchangeRates = {
+        USD: 1, SAR: 3.75, AED: 3.6725, YER: 535.00, KWD: 0.307,
+        QAR: 3.64, OMR: 0.385, BHD: 0.376, EGP: 49.50, JOD: 0.709,
+        EUR: 0.95, GBP: 0.79, TRY: 34.80
+    };
+    const TROY_OUNCE_TO_GRAMS = 31.1034768;
+
+    const targetCurrencies = [
+        { code: 'SAR', name: 'ريال سعودي', flag: '🇸🇦' },
+        { code: 'AED', name: 'درهم إماراتي', flag: '🇦🇪' },
+        { code: 'YER', name: 'ريال يمني', flag: '🇾🇪' },
+        { code: 'KWD', name: 'دينار كويتي', flag: '🇰🇼' },
+        { code: 'QAR', name: 'ريال قطري', flag: '🇶🇦' },
+        { code: 'OMR', name: 'ريال عماني', flag: '🇴🇲' },
+        { code: 'BHD', name: 'دينار بحريني', flag: '🇧🇭' },
+        { code: 'EGP', name: 'جنيه مصري', flag: '🇪🇬' },
+        { code: 'JOD', name: 'دينار أردني', flag: '🇯🇴' },
+        { code: 'EUR', name: 'يورو أوروبي', flag: '🇪🇺' },
+        { code: 'GBP', name: 'جنيه إسترليني', flag: '🇬🇧' },
+        { code: 'TRY', name: 'ليرة تركية', flag: '🇹🇷' }
+    ];
+
+    async function fetchMarketData() {
+        const updateText = document.getElementById('lastUpdateText');
+        const badge = document.getElementById('connectionBadge');
+        const connText = document.getElementById('connectionText');
+
+        updateText.textContent = 'جاري تحديث الأسعار...';
+        let goldFetched = false;
+        let ratesFetched = false;
+
+        try {
+            const res = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json');
+            if (res.ok) {
+                const data = await res.json();
+                if (data && data.usd) {
+                    for (let key in data.usd) {
+                        exchangeRates[key.toUpperCase()] = data.usd[key];
+                    }
+                    if (data.usd.xau && data.usd.xau > 0) {
+                        goldOunceUSD = 1 / data.usd.xau;
+                        goldFetched = true;
+                    }
+                    ratesFetched = true;
+                }
+            }
+        } catch (e) {}
+
+        if (!ratesFetched) {
+            try {
+                const backupRes = await fetch('https://open.er-api.com/v6/latest/USD');
+                if (backupRes.ok) {
+                    const backupData = await backupRes.json();
+                    if (backupData && backupData.rates) {
+                        exchangeRates = { ...exchangeRates, ...backupData.rates };
+                        ratesFetched = true;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        if (!goldFetched) {
+            try {
+                const goldRes = await fetch('https://api.gold-api.com/price/XAU');
+                if (goldRes.ok) {
+                    const goldData = await goldRes.json();
+                    if (goldData && goldData.price) {
+                        goldOunceUSD = goldData.price;
+                        goldFetched = true;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        const customYer = parseFloat(document.getElementById('manualYer').value);
+        if (customYer > 0) {
+            exchangeRates['YER'] = customYer;
+        }
+
+        document.getElementById('manualGold').value = goldOunceUSD.toFixed(2);
+
+        const now = new Date();
+        if (goldFetched || ratesFetched) {
+            badge.classList.remove('offline');
+            connText.textContent = 'متصل بالبورصة العالمية';
+            updateText.textContent = `آخر تحديث: ${now.toLocaleTimeString('ar-EG')}`;
+        } else {
+            badge.classList.add('offline');
+            connText.textContent = 'وضع البيانات المرجعية';
+            updateText.textContent = 'تعذر الاتصال المباشر (تم تفعيل الأسعار الاحتياطية)';
+        }
+
+        updateUI();
+    }
+
+    function toggleManualPanel() {
+        document.getElementById('manualPanel').classList.toggle('active');
+    }
+
+    function applyManualValues() {
+        const mGold = parseFloat(document.getElementById('manualGold').value);
+        const mYer = parseFloat(document.getElementById('manualYer').value);
+        if (mGold > 0) goldOunceUSD = mGold;
+        if (mYer > 0) exchangeRates['YER'] = mYer;
+        updateUI();
+        document.getElementById('lastUpdateText').textContent = 'تم تحديث الأسعار يدوياً';
+    }
+
+    function updateUI() {
+        const selectedCurrency = document.getElementById('baseCurrency').value;
+        const rate = exchangeRates[selectedCurrency] || 1;
+
+        const ouncePriceLocal = goldOunceUSD * rate;
+        const gram24 = ouncePriceLocal / TROY_OUNCE_TO_GRAMS;
+        const gram22 = gram24 * (22 / 24);
+        const gram21 = gram24 * (21 / 24);
+        const gram18 = gram24 * (18 / 24);
+        const goldPound = gram21 * 8;
+
+        const goldCardsData = [
+            { title: 'أونصة الذهب (31.1g)', badge: 'عالمي', price: ouncePriceLocal, sub: 'سعر الأوقية الفوري' },
+            { title: 'عيار 24', badge: 'نقاء 99.9%', price: gram24, sub: 'السبائك والذهب الخالص' },
+            { title: 'عيار 22', badge: 'نقاء 91.6%', price: gram22, sub: 'الذهب الخليجي' },
+            { title: 'عيار 21', badge: 'نقاء 87.5%', price: gram21, sub: 'الأكثر تداولاً' },
+            { title: 'عيار 18', badge: 'نقاء 75.0%', price: gram18, sub: 'المجوهرات الحديثة' },
+            { title: 'الجنيه الذهب (8g)', badge: 'عيار 21', price: goldPound, sub: 'وزن 8 جرام صافي' }
+        ];
+
+        document.getElementById('goldCards').innerHTML = goldCardsData.map(item => `
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">${item.title}</span>
+                    <span class="karat-badge">${item.badge}</span>
+                </div>
+                <div class="price-value">${formatNumber(item.price)} <small style="font-size: 0.85rem; color: var(--gold-primary);">${selectedCurrency}</small></div>
+                <div class="price-sub">${item.sub}</div>
+            </div>
+        `).join('');
+
+        document.getElementById('currencyTableBody').innerHTML = targetCurrencies.map(curr => {
+            const currRate = exchangeRates[curr.code];
+            if (!currRate) return '';
+            const decimals = curr.code === 'YER' ? 2 : 4;
+            return `
+                <tr>
+                    <td>${curr.flag} ${curr.name}</td>
+                    <td><span class="currency-code">${curr.code}</span></td>
+                    <td><strong>${formatNumber(currRate, decimals)}</strong></td>
+                    <td>${formatNumber(currRate * 100, 2)} ${curr.code}</td>
+                </tr>
+            `;
+        }).join('');
+
+        calculateGold();
+    }
+
+    function calculateGold() {
+        const weight = parseFloat(document.getElementById('calcWeight').value) || 0;
+        const karat = parseInt(document.getElementById('calcKarat').value);
+        const making = parseFloat(document.getElementById('calcMaking').value) || 0;
+        const selectedCurrency = document.getElementById('baseCurrency').value;
+        const rate = exchangeRates[selectedCurrency] || 1;
+
+        const gram24Local = (goldOunceUSD * rate) / TROY_OUNCE_TO_GRAMS;
+        const selectedGramPrice = gram24Local * (karat / 24);
+        const total = (selectedGramPrice + making) * weight;
+
+        document.getElementById('calcTotal').textContent = `${formatNumber(total)} ${selectedCurrency}`;
+    }
+
+    function formatNumber(num, decimals = 2) {
+        return num.toLocaleString('en-US', {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals
+        });
+    }
+
+    updateUI();
+    fetchMarketData();
+    setInterval(fetchMarketData, 60000);
+</script>
+
+</body>
+</html>
